@@ -1,90 +1,186 @@
-import { Youtube, Gamepad2, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Youtube, Facebook, Instagram, Mail, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { CINEMA_EASE, SpotlightCard } from '@/components/motion/MotionPrimitives';
+import { CHANNELS, NAV_SECTIONS } from '@/data/portfolioData';
 
 const SOCIALS = [
-  { label: 'YOUTUBE', handle: '@gypseedanger_09', url: 'https://youtube.com/@gypseedanger_09' },
-  { label: 'FACEBOOK', handle: 'GypseeDanger Gaming', url: 'https://facebook.com' },
-  { label: 'EMAIL', handle: 'business@gypseedanger.gg', url: 'mailto:business@gypseedanger.gg' },
+  {
+    label: 'YouTube',
+    handle: '@gypseedanger_09',
+    url: CHANNELS.youtube,
+    Icon: Youtube,
+  },
+  {
+    label: 'Instagram',
+    handle: '@gypsee_danger_09',
+    url: CHANNELS.instagram,
+    Icon: Instagram,
+  },
+  {
+    label: 'Facebook',
+    handle: 'gypseedanger',
+    url: CHANNELS.facebook,
+    Icon: Facebook,
+  },
 ];
 
 export default function CommsHub() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CHANNELS.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${CHANNELS.email}`;
+    }
+  };
+
   return (
-    <footer id="contact" className="relative bg-[#050505] border-t border-white/10 overflow-hidden">
-      <div className="absolute inset-0 scanlines pointer-events-none" />
+    <footer
+      id="connect"
+      className="relative bg-[#07080B] border-t border-white/[0.08] overflow-hidden"
+    >
+      {/* Subtle cobalt bottom horizon glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full blur-[160px] opacity-[0.18] animate-aurora-a"
+        style={{ background: 'radial-gradient(circle, #7C6BF0 0%, rgba(34,211,238,0.4) 45%, transparent 70%)' }}
+      />
 
-      {/* Massive type */}
-      <div className="relative px-6 md:px-12 pt-20 pb-12">
-        <div className="font-mono text-xs text-[#1D4ED8] tracking-[0.3em] mb-6">// 04 — COMMS HUB</div>
-        <h2 className="font-heading leading-[0.8] text-white text-[clamp(3rem,15vw,15vw)]">
-          JOIN THE <span className="text-[#1D4ED8] text-glow-red">SQUAD</span>
-        </h2>
-      </div>
-
-      <div className="relative px-6 md:px-12 pb-12 grid md:grid-cols-2 gap-12">
-        {/* Left: pitch */}
-        <div>
-          <p className="text-white/60 text-base md:text-lg max-w-md leading-relaxed">
-            Sponsorships, collabs, or team inquiries. Open the channel — let's build something that hits.
-          </p>
-          <a
-            href="mailto:business@gypseedanger.gg"
-            className="mt-8 inline-flex items-center gap-3 border border-white/20 text-white px-6 py-3 chamfer hover:border-[#1D4ED8] hover:text-[#1D4ED8] hover:glow-red transition-all font-heading text-sm"
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-12">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 pb-16 border-b border-white/[0.08]">
+          {/* Left CTA block */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-6"
           >
-            <Mail size={16} />
-            INITIATE CONTACT
-          </a>
-        </div>
+            <div className="font-mono text-xs uppercase tracking-[0.22em] text-[#22D3EE] mb-4">
+              05 · Connect
+            </div>
+            <h2 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl text-[#F4F6FA] tracking-[-0.03em] leading-[0.98]">
+              More worlds.
+              <br />
+              <span className="bg-gradient-to-r from-[#A5B4FC] via-[#7C6BF0] to-[#22D3EE] bg-clip-text text-transparent">
+                More stories.
+              </span>
+            </h2>
+            <p className="mt-5 max-w-md text-sm sm:text-base text-[#9BA3B4] leading-relaxed">
+              For collaborations, sponsorships, or just to talk games — reach out on any channel or drop an email below.
+            </p>
 
-        {/* Right: social links with glitch */}
-        <div className="md:justify-self-end w-full md:max-w-sm">
-          <ul className="divide-y divide-white/10 border-y border-white/10">
-            {SOCIALS.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.url}
+            {/* Email actions */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${CHANNELS.email}`}
+                className="btn-shimmer inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#6D5AE6] to-[#4F46E5] hover:from-[#7C6BF0] hover:to-[#6366F1] text-white text-sm font-semibold transition-all duration-200 shadow-[0_10px_30px_-8px_rgba(124,107,240,0.6)] ring-1 ring-[#22D3EE]/25 hover:-translate-y-0.5"
+              >
+                <Mail size={15} />
+                Say Hello
+              </a>
+
+              <button
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-full glass-panel glass-panel-hover text-xs font-mono text-[#D1D8E6]"
+              >
+                {copied ? (
+                  <>
+                    <Check size={14} className="text-emerald-400" />
+                    <span className="text-emerald-300">Copied email</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={14} className="text-[#9BA3B4]" />
+                    <span>{CHANNELS.email}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Right: Social cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-5 lg:col-start-8 flex flex-col gap-3 justify-end"
+          >
+            {SOCIALS.map(({ label, handle, url, Icon }, idx) => (
+              <motion.div
+                key={label}
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.07, ease: CINEMA_EASE }}
+              >
+                <SpotlightCard
+                  as="a"
+                  accent={idx === 1 ? '#A855F7' : '#22D3EE'}
+                  href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between py-5 hover:pl-3 transition-all duration-300"
+                  className="group flex items-center justify-between gap-4 p-4 rounded-2xl glass-panel glass-panel-hover"
                 >
-                  <div>
-                    <div className="font-mono text-[10px] text-white/40 tracking-widest">{s.label}</div>
-                    <div className="font-heading text-lg text-white glitch" data-text={s.handle}>
-                      {s.handle}
+                  <div className="relative z-20 flex items-center gap-4 min-w-0">
+                    <div className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/[0.08] flex items-center justify-center text-[#D1D8E6] group-hover:bg-[#7C6BF0]/20 group-hover:border-[#22D3EE]/40 group-hover:text-[#22D3EE] transition-colors shrink-0">
+                      <Icon size={19} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9BA3B4]">
+                        {label}
+                      </div>
+                      <div className="font-heading font-semibold text-base text-[#F4F6FA] truncate">
+                        {handle}
+                      </div>
                     </div>
                   </div>
-                  <span className="text-[#1D4ED8] opacity-0 group-hover:opacity-100 transition-opacity font-mono text-xl">
-                    →
-                  </span>
-                </a>
-              </li>
+                  <ArrowUpRight
+                    size={18}
+                    className="relative z-20 text-[#6C7486] group-hover:text-[#22D3EE] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                  />
+                </SpotlightCard>
+              </motion.div>
             ))}
-          </ul>
+          </motion.div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="relative border-t border-white/10 px-6 md:px-12 py-6 flex items-center justify-between flex-wrap gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#1D4ED8] flex items-center justify-center chamfer">
-            <Gamepad2 size={16} className="text-[#050505]" />
+        {/* Bottom bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-5">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-black border border-[#22D3EE]/35 overflow-hidden flex items-center justify-center">
+              <img
+                src="/logo-mark.png"
+                alt="Gypsee Danger emblem"
+                className="w-full h-full object-contain p-0.5"
+              />
+            </div>
+            <span className="font-heading font-semibold text-sm text-[#F4F6FA]">
+              Gypsee Danger
+            </span>
           </div>
-          <span className="font-heading text-sm text-white">GYPSEE DANGER</span>
+
+          <nav className="flex flex-wrap items-center justify-center gap-5" aria-label="Footer navigation">
+            {NAV_SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="text-xs text-[#9BA3B4] hover:text-white transition-colors"
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="font-mono text-[11px] text-[#6C7486]">
+            © {new Date().getFullYear()} Gypsee Danger
+          </div>
         </div>
-        <div className="flex items-center gap-4 font-mono text-[10px] text-white/30 uppercase tracking-widest">
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#1D4ED8] rounded-full animate-pulse" />
-            SYSTEMS ONLINE
-          </span>
-          <span>© 2026 GYPSEEDANGER</span>
-        </div>
-        <a
-          href="https://youtube.com/@gypseedanger_09"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white/40 hover:text-[#1D4ED8] transition-colors"
-          aria-label="YouTube"
-        >
-          <Youtube size={18} />
-        </a>
       </div>
     </footer>
   );
